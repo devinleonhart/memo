@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 
 # --- shared base: pnpm + manifests ---
-FROM node:26.13.1-alpine AS base
-RUN npm install -g pnpm@12.23.0
+FROM node:26.14.0-alpine AS base
+RUN npm install -g pnpm@12.28.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
@@ -18,7 +18,7 @@ FROM base AS prod-deps
 RUN pnpm install --prod --frozen-lockfile
 
 # --- runtime: slim, non-root, no toolchain or source ---
-FROM node:26.13.1-alpine AS runtime
+FROM node:26.14.0-alpine AS runtime
 ENV NODE_ENV=production \
     MEMO_SPOOL_DIR=/data/blackbook-spool
 WORKDIR /app
