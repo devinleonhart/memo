@@ -2,7 +2,7 @@
   "name": "memo-discord-bot",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=26"
   },
@@ -35,7 +35,7 @@
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.73.0",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }
