@@ -7,8 +7,7 @@ import ready from './events/client/ready'
 
 // Commands
 import blackbook from './commands/blackbook/blackbook'
-import emote from './commands/emote/emote'
 
-export const commands: BotCommand[] = [blackbook, emote]
+export const commands: BotCommand[] = [blackbook]
 
 export const events: BotEvent[] = [interactionCreate, messageReactionAdd, ready]

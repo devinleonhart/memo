@@ -79,7 +79,7 @@ describe('interactionCreate event', () => {
     const autocomplete = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce('down')
     const client = {
       commands: new Map<string, any>([
-        ['emote', { autocomplete }],
+        ['example', { autocomplete }],
         ['blackbook', {}]
       ])
     } as any
@@ -87,8 +87,8 @@ describe('interactionCreate event', () => {
       ({ isChatInputCommand: () => false, isAutocomplete: () => true, commandName }) as any
 
     const mod = await import('../src/events/client/interactionCreate')
-    await mod.default.execute(typing('emote'), client)
-    await mod.default.execute(typing('emote'), client)
+    await mod.default.execute(typing('example'), client)
+    await mod.default.execute(typing('example'), client)
     await mod.default.execute(typing('blackbook'), client)
 
     expect(autocomplete).toHaveBeenCalledTimes(2)

@@ -1,10 +1,9 @@
 # Memo
 
-A Discord bot for my servers: it posts emotes and files images into Blackbook.
+A Discord bot for my servers: it files images into Blackbook.
 
 ## Features
 
-- `/emote`: composes an emote of a character and posts it. The character and its parts are completed from the Emote Generator's catalog.
 - `/blackbook count`: counts the `:blackbookit:` reactions in a channel.
 - `/blackbook export`: uploads the images marked with `:blackbookit:` to a Blackbook universe.
 - Reacting to a message with `:blackbookit:` asks for a universe and uploads that message's images.
@@ -38,7 +37,6 @@ Slash commands are registered on startup.
 | `BLACKBOOK_BASE_URL`, `BLACKBOOK_API_TOKEN` | Blackbook's address and its import token                                                                                     |
 | `MEMO_BLACKBOOK_UNIVERSES`                  | The universes to offer, as `CODE=Name` pairs separated by `;`. They are kept out of the code on purpose                      |
 | `MEMO_SPOOL_DIR`                            | Where downloads and the index of uploaded images are kept; in the image `/data/blackbook-spool`, which should be on a volume |
-| `EMOTE_BASE_URL`                            | The Emote Generator's address (default `https://emote.devleo.me`)                                                            |
 
 ## Deployment
 
@@ -56,6 +54,6 @@ src/commands/    # One folder for each slash command
 src/events/      # Discord events: ready, interactions, reactions
 src/registry.ts  # The list of commands and events; a new one must be added here
 src/bootstrap.ts # Checks the settings, wires the registry to the client, registers commands, logs in
-src/services/    # The Emote Generator, the Blackbook import, and fetching of public addresses
+src/services/    # The Blackbook import, and fetching of public addresses
 src/settings.ts  # The environment, read once
 ```
