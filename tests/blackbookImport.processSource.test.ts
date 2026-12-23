@@ -73,6 +73,38 @@ describe('blackbookImport processSource', () => {
     }
   })
 
+  it.each([
+    ['image/jpeg', 'https://cdn.example/a', '.jpg'],
+    ['image/gif', 'https://cdn.example/a', '.gif'],
+    ['image/webp', 'https://cdn.example/a', '.webp'],
+    ['image/x-unknown', 'https://cdn.example/a.JPEG?size=2', '.jpg'],
+    ['image/x-unknown', 'https://cdn.example/a', '']
+  ])('sends %s from %s with the ending "%s"', async (contentType, url, ending) => {
+    const dir = await mkdtemp(join(tmpdir(), 'memo-spool-'))
+    try {
+      download.answer = { status: 200, contentType }
+      const upload = vi.fn().mockResolvedValue(new Response(JSON.stringify({ image_id: 1 })))
+      globalThis.fetch = upload
+
+      const result = await processSource({
+        universeCode: 'AA',
+        baseUrl: 'http://localhost:3000',
+        apiToken: 'token',
+        spoolDir: dir,
+        indexPath: join(dir, 'sha256-index.txt'),
+        known: new Set<string>(),
+        src: { kind: 'url', url },
+        caption: 'cap'
+      })
+
+      expect(result).toBe('uploaded')
+      const sent = upload.mock.calls[0][1].body.get('image_file') as File
+      expect(sent.name).toMatch(new RegExp(`^[0-9a-f]{64}${ending}$`))
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
   it('retries with http when the first upload looks like an SSL protocol error against an internal URL', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'memo-spool-'))
     try {

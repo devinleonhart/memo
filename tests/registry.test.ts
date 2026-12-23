@@ -4,7 +4,7 @@ import { commands, events } from '../src/registry'
 describe('registry', () => {
   it('lists each command once, by its name', () => {
     const names = commands.map((command) => command.data.name)
-    expect(names.sort()).toEqual(['blackbook', 'emote'])
+    expect(names.sort()).toEqual(['blackbook'])
   })
 
   it('gives every command something to run and a definition Discord accepts', () => {

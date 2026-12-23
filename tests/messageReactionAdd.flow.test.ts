@@ -198,6 +198,31 @@ describe('messageReactionAdd flow', () => {
     logged.mockRestore()
   })
 
+  it('may ask again when the question could not be posted', async () => {
+    const flow = await react()
+    flow.handlers.end({ size: 0 })
+    flow.reaction.message.reply.mockRejectedValueOnce(new Error('forbidden'))
+
+    await flow.execute()
+    expect(flow.prompt.createMessageComponentCollector).toHaveBeenCalledTimes(1)
+    await flow.execute()
+    expect(flow.prompt.createMessageComponentCollector).toHaveBeenCalledTimes(2)
+  })
+
+  it('uploads even when the prompt can no longer be changed or removed', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const flow = await react()
+    flow.prompt.edit.mockRejectedValue(new Error('unknown message'))
+    flow.prompt.delete.mockRejectedValue(new Error('unknown message'))
+
+    flow.handlers.collect(flow.choice)
+
+    await vi.waitFor(() => expect(flow.prompt.delete).toHaveBeenCalledTimes(1))
+    expect(flow.processSource).toHaveBeenCalledTimes(1)
+    expect(logged).not.toHaveBeenCalled()
+    logged.mockRestore()
+  })
+
   it('says so when no universes are configured', async () => {
     const flow = await react({ universes: [] })
 
