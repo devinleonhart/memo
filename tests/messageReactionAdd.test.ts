@@ -94,9 +94,7 @@ describe('messageReactionAdd event', () => {
     } as any
 
     const mod = await import('../src/events/client/messageReactionAdd')
-    await expect(
-      mod.default.execute(reaction, { bot: false } as any, {} as any)
-    ).resolves.toBeUndefined()
+    await expect(mod.default.execute(reaction, { bot: false }, {})).resolves.toBeUndefined()
     logged.mockRestore()
   })
 })
